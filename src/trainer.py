@@ -196,7 +196,8 @@ def fit(
             f"train_loss={train_loss:.6f} train_acc={train_acc:.6f} | "
             f"val_loss={val_metrics['loss']:.6f} val_acc={val_metrics['accuracy']:.6f} "
             f"val_macro_f1={val_metrics['macro_f1']:.6f} | "
-            f"time={elapsed_s:.2f}s{marker}"
+            f"time={elapsed_s:.2f}s{marker}",
+            flush=True,
         )
 
         if improved:
