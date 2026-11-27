@@ -1,0 +1,148 @@
+{
+  "model": "resnet18",
+  "checkpoint_path": "checkpoints\\resnet18_best.pt",
+  "checkpoint_epoch": 8,
+  "test_metrics": {
+    "accuracy": 0.9179487179487179,
+    "macro_f1": 0.9181348367394878,
+    "per_class": {
+      "angular_leaf_spot": {
+        "precision": 0.8805970149253731,
+        "recall": 0.9076923076923077,
+        "f1": 0.8939393939393939,
+        "support": 65
+      },
+      "bean_rust": {
+        "precision": 0.9047619047619048,
+        "recall": 0.8636363636363636,
+        "f1": 0.8837209302325582,
+        "support": 66
+      },
+      "healthy": {
+        "precision": 0.9692307692307692,
+        "recall": 0.984375,
+        "f1": 0.9767441860465116,
+        "support": 64
+      }
+    },
+    "confusion_matrix": [
+      [
+        59,
+        5,
+        1
+      ],
+      [
+        8,
+        57,
+        1
+      ],
+      [
+        0,
+        1,
+        63
+      ]
+    ],
+    "loss": 0.30222557874826284,
+    "num_samples": 195
+  },
+  "num_misclassified": 16,
+  "misclassified_samples": [
+    {
+      "filepath": "data/raw/bean_rust/orig_test_0047_e7561cd4.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "angular_leaf_spot",
+      "confidence": 0.775921106338501
+    },
+    {
+      "filepath": "data/raw/angular_leaf_spot/orig_train_0232_4b3162c5.jpg",
+      "true_class": "angular_leaf_spot",
+      "predicted_class": "bean_rust",
+      "confidence": 0.5466623306274414
+    },
+    {
+      "filepath": "data/raw/bean_rust/orig_train_0632_08de1a0c.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "angular_leaf_spot",
+      "confidence": 0.8223682045936584
+    },
+    {
+      "filepath": "data/raw/angular_leaf_spot/orig_train_0084_02d09414.jpg",
+      "true_class": "angular_leaf_spot",
+      "predicted_class": "bean_rust",
+      "confidence": 0.9994915723800659
+    },
+    {
+      "filepath": "data/raw/angular_leaf_spot/orig_train_0227_6f9971b4.jpg",
+      "true_class": "angular_leaf_spot",
+      "predicted_class": "bean_rust",
+      "confidence": 0.5983341336250305
+    },
+    {
+      "filepath": "data/raw/angular_leaf_spot/orig_train_0040_7e79fff9.jpg",
+      "true_class": "angular_leaf_spot",
+      "predicted_class": "bean_rust",
+      "confidence": 0.7914549708366394
+    },
+    {
+      "filepath": "data/raw/bean_rust/orig_train_0465_a99547c8.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "angular_leaf_spot",
+      "confidence": 0.9713555574417114
+    },
+    {
+      "filepath": "data/raw/bean_rust/orig_train_0416_3903683e.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "angular_leaf_spot",
+      "confidence": 0.9175366163253784
+    },
+    {
+      "filepath": "data/raw/angular_leaf_spot/orig_train_0093_64198cba.jpg",
+      "true_class": "angular_leaf_spot",
+      "predicted_class": "healthy",
+      "confidence": 0.9957787990570068
+    },
+    {
+      "filepath": "data/raw/bean_rust/orig_train_0537_e72e25c7.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "angular_leaf_spot",
+      "confidence": 0.9539260268211365
+    },
+    {
+      "filepath": "data/raw/bean_rust/orig_train_0435_199cc116.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "healthy",
+      "confidence": 0.6901056170463562
+    },
+    {
+      "filepath": "data/raw/healthy/orig_train_0776_87048322.jpg",
+      "true_class": "healthy",
+      "predicted_class": "bean_rust",
+      "confidence": 0.779308557510376
+    },
+    {
+      "filepath": "data/raw/angular_leaf_spot/orig_train_0323_b0eac032.jpg",
+      "true_class": "angular_leaf_spot",
+      "predicted_class": "bean_rust",
+      "confidence": 0.9998815059661865
+    },
+    {
+      "filepath": "data/raw/bean_rust/orig_train_0348_639e2aa7.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "angular_leaf_spot",
+      "confidence": 0.7822170257568359
+    },
+    {
+      "filepath": "data/raw/bean_rust/orig_train_0460_a9681357.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "angular_leaf_spot",
+      "confidence": 0.8951947689056396
+    },
+    {
+      "filepath": "data/raw/bean_rust/orig_train_0587_e86ee70d.jpg",
+      "true_class": "bean_rust",
+      "predicted_class": "angular_leaf_spot",
+      "confidence": 0.9835175275802612
+    }
+  ],
+  "warnings": []
+}
