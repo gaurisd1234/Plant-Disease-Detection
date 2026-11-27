@@ -1,0 +1,42 @@
+{
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "eda": {
+    "total_raw_rows": 1295,
+    "corrupt_images_removed": 0,
+    "exact_duplicates_removed": 0,
+    "unique_valid_images": 1295,
+    "image_modes": {
+      "RGB": 1295
+    },
+    "width_min_max": [
+      500,
+      500
+    ],
+    "height_min_max": [
+      500,
+      500
+    ]
+  },
+  "split_totals": {
+    "train": 906,
+    "test": 195,
+    "val": 194
+  },
+  "class_counts_by_split": {
+    "test/angular_leaf_spot": 65,
+    "test/bean_rust": 66,
+    "test/healthy": 64,
+    "train/angular_leaf_spot": 302,
+    "train/bean_rust": 305,
+    "train/healthy": 299,
+    "val/angular_leaf_spot": 65,
+    "val/bean_rust": 65,
+    "val/healthy": 64
+  },
+  "warnings": []
+}
