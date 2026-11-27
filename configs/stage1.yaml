@@ -1,0 +1,22 @@
+seed: 42
+dataset:
+  name: PlantVillage
+  source: huggingface://BrandonFors/Plant-Diseases-PlantVillage-Dataset
+  license: CC0-1.0
+  urls:
+    train_0: https://huggingface.co/datasets/BrandonFors/Plant-Diseases-PlantVillage-Dataset/resolve/main/data/train-00000-of-00002.parquet
+    train_1: https://huggingface.co/datasets/BrandonFors/Plant-Diseases-PlantVillage-Dataset/resolve/main/data/train-00001-of-00002.parquet
+    test_0: https://huggingface.co/datasets/BrandonFors/Plant-Diseases-PlantVillage-Dataset/resolve/main/data/test-00000-of-00001.parquet
+dedup:
+  hash_size: 8
+  hamming_threshold: 4
+  check_dihedral: false
+splits:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+leakage_demo:
+  image_size: 32
+  epochs: 2
+  batch_size: 128
+  lr: 0.003

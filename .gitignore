@@ -4,8 +4,10 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-data/raw/
-data/downloads/
-checkpoints/*.pt
+data/
+checkpoints/
+*.pt
+*.pth
+*.parquet
 *.zip
 .DS_Store

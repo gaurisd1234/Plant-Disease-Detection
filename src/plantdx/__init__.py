@@ -1,0 +1,3 @@
+"""PlantDx: Reproducible Plant Disease Detection in PyTorch."""
+
+__version__ = "0.1.0"

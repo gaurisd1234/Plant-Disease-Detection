@@ -1,4 +1,4 @@
-"""Deterministic seeding utilities for reproducible experiments."""
+"""Training utilities for PlantDx (full pipeline in later stages)."""
 
 import os
 import random
@@ -18,11 +18,3 @@ def set_seed(seed: int = 42) -> None:
         torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
-    torch.use_deterministic_algorithms(True, warn_only=True)
-
-
-def seed_worker(worker_id: int) -> None:
-    """Seed each DataLoader worker deterministically from PyTorch's initial seed."""
-    worker_seed = torch.initial_seed() % (2**32)
-    np.random.seed(worker_seed)
-    random.seed(worker_seed)
