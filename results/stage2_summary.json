@@ -1,0 +1,294 @@
+{
+  "device": "cuda",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "loss_comparison_val_seed42": {
+    "plain_ce": {
+      "val_loss": 0.014745717012004018,
+      "val_acc": 0.9952194165236578,
+      "val_macro_f1": 0.9919090522716478
+    },
+    "class_balanced_ce": {
+      "val_loss": 0.016994285699072336,
+      "val_acc": 0.9950968374601618,
+      "val_macro_f1": 0.9922179471591234
+    },
+    "chosen_loss": "class_balanced_ce"
+  },
+  "scratch_cnn_test_3seed": {
+    "num_seeds": 3,
+    "accuracies": [
+      0.9585530349478847,
+      0.9521765787860208,
+      0.9584304107909258
+    ],
+    "macro_f1s": [
+      0.9412611317548635,
+      0.9326659833351701,
+      0.939620295185565
+    ],
+    "accuracy_mean": 0.9563866748416103,
+    "accuracy_std": 0.0036465656128659,
+    "macro_f1_mean": 0.9378491367585329,
+    "macro_f1_std": 0.004563101546029234
+  },
+  "resnet18_test_3seed": {
+    "num_seeds": 3,
+    "accuracies": [
+      0.9944819129368485,
+      0.9949724095646842,
+      0.9941140404659718
+    ],
+    "macro_f1s": [
+      0.9920984996828462,
+      0.9923220542182989,
+      0.99058789774912
+    ],
+    "accuracy_mean": 0.994522787655835,
+    "accuracy_std": 0.00043064188648486517,
+    "macro_f1_mean": 0.9916694838834217,
+    "macro_f1_std": 0.0009433268691262904
+  },
+  "winner_comparison": {
+    "winner": "resnet18",
+    "accuracy_diff_resnet_minus_scratch": 0.03813611281422469,
+    "macro_f1_diff_resnet_minus_scratch": 0.05382034712488881
+  },
+  "resnet18_seed42_top10_confused_pairs": [
+    {
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 10
+    },
+    {
+      "true_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "predicted_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "count": 5
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Late_blight",
+      "count": 4
+    },
+    {
+      "true_class": "Tomato___Target_Spot",
+      "predicted_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "count": 3
+    },
+    {
+      "true_class": "Corn_(maize)___Common_rust_",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 2
+    },
+    {
+      "true_class": "Potato___Late_blight",
+      "predicted_class": "Tomato___Late_blight",
+      "count": 2
+    },
+    {
+      "true_class": "Tomato___Bacterial_spot",
+      "predicted_class": "Tomato___Early_blight",
+      "count": 2
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Septoria_leaf_spot",
+      "count": 2
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Target_Spot",
+      "count": 2
+    },
+    {
+      "true_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "predicted_class": "Tomato___Tomato_mosaic_virus",
+      "count": 2
+    }
+  ],
+  "scratch_cnn_seed42_top10_confused_pairs": [
+    {
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 14
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Late_blight",
+      "count": 14
+    },
+    {
+      "true_class": "Tomato___Target_Spot",
+      "predicted_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "count": 13
+    },
+    {
+      "true_class": "Apple___Apple_scab",
+      "predicted_class": "Peach___Bacterial_spot",
+      "count": 12
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Target_Spot",
+      "count": 11
+    },
+    {
+      "true_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "predicted_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "count": 10
+    },
+    {
+      "true_class": "Grape___Black_rot",
+      "predicted_class": "Grape___Esca_(Black_Measles)",
+      "count": 10
+    },
+    {
+      "true_class": "Grape___healthy",
+      "predicted_class": "Soybean___healthy",
+      "count": 9
+    },
+    {
+      "true_class": "Tomato___Late_blight",
+      "predicted_class": "Tomato___Early_blight",
+      "count": 9
+    },
+    {
+      "true_class": "Orange___Haunglongbing_(Citrus_greening)",
+      "predicted_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 8
+    }
+  ],
+  "gradcam_samples": [
+    {
+      "filepath": "data/raw/plantvillage/Apple___Apple_scab/test_0_00002_ffe18f9c.jpg",
+      "true_class": "Apple___Apple_scab",
+      "predicted_class": "Apple___Apple_scab",
+      "confidence": 0.9995081424713135,
+      "correct": true,
+      "center_vs_border_cam_ratio": 2.9362727128457116
+    },
+    {
+      "filepath": "data/raw/plantvillage/Apple___Black_rot/test_0_00126_e1e0d7d6.jpg",
+      "true_class": "Apple___Black_rot",
+      "predicted_class": "Apple___Black_rot",
+      "confidence": 0.9999967813491821,
+      "correct": true,
+      "center_vs_border_cam_ratio": 2.3294039829526647
+    },
+    {
+      "filepath": "data/raw/plantvillage/Apple___Cedar_apple_rust/test_0_00261_648f85e1.jpg",
+      "true_class": "Apple___Cedar_apple_rust",
+      "predicted_class": "Apple___Cedar_apple_rust",
+      "confidence": 0.999861478805542,
+      "correct": true,
+      "center_vs_border_cam_ratio": 2.198690600967107
+    },
+    {
+      "filepath": "data/raw/plantvillage/Apple___healthy/test_0_00308_4b479a51.jpg",
+      "true_class": "Apple___healthy",
+      "predicted_class": "Apple___healthy",
+      "confidence": 0.9999507665634155,
+      "correct": true,
+      "center_vs_border_cam_ratio": 2.7431329888668414
+    },
+    {
+      "filepath": "data/raw/plantvillage/Blueberry___healthy/test_0_00635_b4109876.jpg",
+      "true_class": "Blueberry___healthy",
+      "predicted_class": "Blueberry___healthy",
+      "confidence": 0.9998063445091248,
+      "correct": true,
+      "center_vs_border_cam_ratio": 2.773566104241536
+    },
+    {
+      "filepath": "data/raw/plantvillage/Cherry_(including_sour)___Powdery_mildew/test_0_00936_1b51fbe3.jpg",
+      "true_class": "Cherry_(including_sour)___Powdery_mildew",
+      "predicted_class": "Cherry_(including_sour)___Powdery_mildew",
+      "confidence": 0.9983616471290588,
+      "correct": true,
+      "center_vs_border_cam_ratio": 2.4447087991824397
+    },
+    {
+      "filepath": "data/raw/plantvillage/Cherry_(including_sour)___healthy/test_0_01152_ff6514a6.jpg",
+      "true_class": "Cherry_(including_sour)___healthy",
+      "predicted_class": "Cherry_(including_sour)___healthy",
+      "confidence": 0.9990882873535156,
+      "correct": true,
+      "center_vs_border_cam_ratio": 1.7254037576892127
+    },
+    {
+      "filepath": "data/raw/plantvillage/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/test_0_01326_95429deb.jpg",
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "confidence": 0.9983938336372375,
+      "correct": true,
+      "center_vs_border_cam_ratio": 1.6270160937147429
+    },
+    {
+      "filepath": "data/raw/plantvillage/Tomato___Early_blight/train_1_09663_f37466fb.jpg",
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Target_Spot",
+      "confidence": 0.9948175549507141,
+      "correct": false,
+      "center_vs_border_cam_ratio": 2.2880894501353004
+    },
+    {
+      "filepath": "data/raw/plantvillage/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/train_0_05537_dbc41a26.jpg",
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "confidence": 0.9947079420089722,
+      "correct": false,
+      "center_vs_border_cam_ratio": 1.55997846894917
+    },
+    {
+      "filepath": "data/raw/plantvillage/Tomato___Spider_mites Two-spotted_spider_mite/test_0_08864_038a25a1.jpg",
+      "true_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "predicted_class": "Tomato___Tomato_mosaic_virus",
+      "confidence": 0.986076295375824,
+      "correct": false,
+      "center_vs_border_cam_ratio": 2.724056067414205
+    },
+    {
+      "filepath": "data/raw/plantvillage/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/train_0_05299_f46778c1.jpg",
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "confidence": 0.9677687883377075,
+      "correct": false,
+      "center_vs_border_cam_ratio": 1.8808735630645756
+    },
+    {
+      "filepath": "data/raw/plantvillage/Corn_(maize)___Common_rust_/train_0_05974_f9cda501.jpg",
+      "true_class": "Corn_(maize)___Common_rust_",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "confidence": 0.9664871692657471,
+      "correct": false,
+      "center_vs_border_cam_ratio": 1.4235858370399024
+    },
+    {
+      "filepath": "data/raw/plantvillage/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/train_0_05651_f43fa7e4.jpg",
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "confidence": 0.9591562747955322,
+      "correct": false,
+      "center_vs_border_cam_ratio": 1.4462000674111533
+    },
+    {
+      "filepath": "data/raw/plantvillage/Tomato___Spider_mites Two-spotted_spider_mite/train_1_14550_961bc143.jpg",
+      "true_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "predicted_class": "Tomato___Tomato_mosaic_virus",
+      "confidence": 0.9539610743522644,
+      "correct": false,
+      "center_vs_border_cam_ratio": 2.4064368570679218
+    },
+    {
+      "filepath": "data/raw/plantvillage/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/train_0_05656_6e2429be.jpg",
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "confidence": 0.9420803785324097,
+      "correct": false,
+      "center_vs_border_cam_ratio": 2.2373602914079767
+    }
+  ]
+}

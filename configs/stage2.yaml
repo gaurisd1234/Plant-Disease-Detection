@@ -1,0 +1,20 @@
+seeds: [42, 123, 2026]
+data:
+  image_size: 224
+  batch_size: 128
+  num_workers: 4
+scratch_cnn:
+  epochs: 10
+  lr: 0.001
+  weight_decay: 0.0001
+  dropout: 0.3
+  patience: 3
+resnet18:
+  head_epochs: 2
+  head_lr: 0.001
+  finetune_epochs: 6
+  finetune_lr: 0.0001
+  weight_decay: 0.0001
+  dropout: 0.3
+  patience: 3
+  cb_beta: 0.999

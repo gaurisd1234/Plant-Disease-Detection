@@ -15,10 +15,161 @@ import pyarrow.parquet as pq
 import requests
 from PIL import Image, ImageOps
 from sklearn.model_selection import train_test_split
+import torch
+from torch.utils.data import DataLoader, Dataset
+from torchvision import transforms
 from tqdm import tqdm
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+IMAGENET_MEAN = (0.485, 0.456, 0.406)
+IMAGENET_STD = (0.229, 0.224, 0.225)
+
+
+def build_stage2_transforms(image_size: int = 224, is_train: bool = False) -> transforms.Compose:
+    """Build 224x224 ImageNet-normalized transforms (augmented on train, clean on val/test)."""
+    if is_train:
+        return transforms.Compose(
+            [
+                transforms.RandomResizedCrop(image_size, scale=(0.8, 1.0)),
+                transforms.RandomHorizontalFlip(p=0.5),
+                transforms.RandomVerticalFlip(p=0.5),
+                transforms.RandomRotation(degrees=15),
+                transforms.ColorJitter(brightness=0.15, contrast=0.15, saturation=0.15),
+                transforms.ToTensor(),
+                transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+            ]
+        )
+    return transforms.Compose(
+        [
+            transforms.Resize((image_size, image_size)),
+            transforms.ToTensor(),
+            transforms.Normalize(mean=IMAGENET_MEAN, std=IMAGENET_STD),
+        ]
+    )
+
+
+class PlantVillageDataset(Dataset):
+    """PyTorch Dataset reading images and labels from Stage 1's saved splits.csv."""
+
+    def __init__(
+        self,
+        df: pd.DataFrame,
+        root_dir: Path,
+        transform: Optional[transforms.Compose] = None,
+    ) -> None:
+        self.df = df.reset_index(drop=True)
+        self.root_dir = Path(root_dir)
+        self.transform = transform
+
+    def __len__(self) -> int:
+        return len(self.df)
+
+    def __getitem__(self, idx: int) -> Tuple[torch.Tensor, int]:
+        row = self.df.iloc[idx]
+        img_path = Path(row["filepath"])
+        if not img_path.is_absolute():
+            img_path = self.root_dir / img_path
+        with Image.open(img_path) as img:
+            rgb = img.convert("RGB")
+        tensor = self.transform(rgb) if self.transform is not None else transforms.ToTensor()(rgb)
+        return tensor, int(row["label"])
+
+
+def compute_effective_number_weights(
+    train_labels: Sequence[int],
+    num_classes: int,
+    beta: float = 0.999,
+) -> torch.Tensor:
+    """Compute Cui et al. (2019) class-balanced weights from training counts only."""
+    counts = np.bincount(np.asarray(train_labels, dtype=np.int64), minlength=num_classes)
+    if np.any(counts == 0):
+        raise ValueError("Training split has a class with 0 samples.")
+    effective_num = 1.0 - np.power(beta, counts)
+    weights = (1.0 - beta) / effective_num
+    weights = weights / np.mean(weights)
+    return torch.tensor(weights, dtype=torch.float32)
+
+
+def seed_worker(worker_id: int) -> None:
+    """Seed DataLoader worker deterministically."""
+    worker_seed = torch.initial_seed() % (2**32)
+    np.random.seed(worker_seed)
+    import random
+
+    random.seed(worker_seed)
+
+
+def create_stage2_dataloaders(
+    splits_csv: Path,
+    root_dir: Path,
+    image_size: int = 224,
+    batch_size: int = 64,
+    num_workers: int = 2,
+    seed: int = 42,
+    include_test: bool = False,
+) -> Tuple[Dict[str, DataLoader], List[str], torch.Tensor]:
+    """Build train/val DataLoaders (and test only when include_test=True) from Stage 1 splits.csv."""
+    df = pd.read_csv(splits_csv)
+    label_df = df[["label", "class_name"]].drop_duplicates().sort_values("label")
+    class_names = label_df["class_name"].tolist()
+
+    train_df = df[df["split"] == "train"].reset_index(drop=True)
+    val_df = df[df["split"] == "val"].reset_index(drop=True)
+
+    train_ds = PlantVillageDataset(
+        train_df, root_dir=root_dir, transform=build_stage2_transforms(image_size, is_train=True)
+    )
+    val_ds = PlantVillageDataset(
+        val_df, root_dir=root_dir, transform=build_stage2_transforms(image_size, is_train=False)
+    )
+
+    pin_memory = torch.cuda.is_available()
+    gen = torch.Generator().manual_seed(seed)
+    persistent = num_workers > 0
+
+    loaders: Dict[str, DataLoader] = {
+        "train": DataLoader(
+            train_ds,
+            batch_size=batch_size,
+            shuffle=True,
+            num_workers=num_workers,
+            pin_memory=pin_memory,
+            worker_init_fn=seed_worker,
+            generator=gen,
+            persistent_workers=persistent,
+        ),
+        "val": DataLoader(
+            val_ds,
+            batch_size=batch_size,
+            shuffle=False,
+            num_workers=num_workers,
+            pin_memory=pin_memory,
+            worker_init_fn=seed_worker,
+            persistent_workers=persistent,
+        ),
+    }
+
+    if include_test:
+        test_df = df[df["split"] == "test"].reset_index(drop=True)
+        test_ds = PlantVillageDataset(
+            test_df, root_dir=root_dir, transform=build_stage2_transforms(image_size, is_train=False)
+        )
+        loaders["test"] = DataLoader(
+            test_ds,
+            batch_size=batch_size,
+            shuffle=False,
+            num_workers=num_workers,
+            pin_memory=pin_memory,
+            worker_init_fn=seed_worker,
+            persistent_workers=persistent,
+        )
+
+    cb_weights = compute_effective_number_weights(
+        train_df["label"].tolist(), num_classes=len(class_names), beta=0.999
+    )
+    return loaders, class_names, cb_weights
 
 
 class UnionFind:
