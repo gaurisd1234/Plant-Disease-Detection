@@ -1,0 +1,14 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/
+figures/
+tests/
+scripts/
+checkpoints/*.pt
+!checkpoints/resnet18_class_balanced_ce_seed42.pt
+*.parquet
+*.zip
