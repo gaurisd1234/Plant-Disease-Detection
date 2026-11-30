@@ -1,0 +1,410 @@
+{
+  "segmentation_stats_trainval": {
+    "hsv_green_only": {
+      "preset": "hsv_green_only",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "num_images": 46150,
+      "mask_fraction_mean": 0.4443572535158366,
+      "mask_fraction_std": 0.15206673430378065,
+      "mask_fraction_min": 0.0,
+      "mask_fraction_max": 1.0,
+      "empty_masks_lt_1pct": 92,
+      "low_coverage_lt_12pct": 935,
+      "high_coverage_gt_85pct": 874
+    },
+    "hsv_leaf_lesion": {
+      "preset": "hsv_leaf_lesion",
+      "splits": [
+        "train",
+        "val"
+      ],
+      "num_images": 46150,
+      "mask_fraction_mean": 0.5036535581710667,
+      "mask_fraction_std": 0.1637520555216151,
+      "mask_fraction_min": 0.0,
+      "mask_fraction_max": 1.0,
+      "empty_masks_lt_1pct": 2,
+      "low_coverage_lt_12pct": 150,
+      "high_coverage_gt_85pct": 2297
+    }
+  },
+  "segmentation_stats_test_chosen": {
+    "preset": "hsv_leaf_lesion",
+    "splits": [
+      "test"
+    ],
+    "num_images": 8155,
+    "mask_fraction_mean": 0.5041775495855447,
+    "mask_fraction_std": 0.16293456982740906,
+    "mask_fraction_min": 0.0133056640625,
+    "mask_fraction_max": 1.0,
+    "empty_masks_lt_1pct": 0,
+    "low_coverage_lt_12pct": 24,
+    "high_coverage_gt_85pct": 414
+  },
+  "before_after_12_samples": [
+    {
+      "filepath": "data/raw/plantvillage/Apple___Apple_scab/test_0_00004_0c575fac.jpg",
+      "class_name": "Apple___Apple_scab",
+      "mask_fraction": 0.41656494140625,
+      "category": "typical"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Apple___Black_rot/test_0_00133_bd446cc9.jpg",
+      "class_name": "Apple___Black_rot",
+      "mask_fraction": 0.5141754150390625,
+      "category": "typical"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Apple___Cedar_apple_rust/test_0_00251_478c3578.jpg",
+      "class_name": "Apple___Cedar_apple_rust",
+      "mask_fraction": 0.3385162353515625,
+      "category": "typical"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Apple___healthy/test_0_00311_86638e3b.jpg",
+      "class_name": "Apple___healthy",
+      "mask_fraction": 0.5061798095703125,
+      "category": "typical"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Blueberry___healthy/test_0_00641_2b6239f5.jpg",
+      "class_name": "Blueberry___healthy",
+      "mask_fraction": 0.2584075927734375,
+      "category": "typical"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Cherry_(including_sour)___Powdery_mildew/test_0_00941_3f91fe4d.jpg",
+      "class_name": "Cherry_(including_sour)___Powdery_mildew",
+      "mask_fraction": 0.5529937744140625,
+      "category": "typical"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Cherry_(including_sour)___healthy/test_0_01146_c75726a4.jpg",
+      "class_name": "Cherry_(including_sour)___healthy",
+      "mask_fraction": 0.424163818359375,
+      "category": "typical"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/test_0_01345_7e196168.jpg",
+      "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "mask_fraction": 0.38079833984375,
+      "category": "typical"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Cherry_(including_sour)___Powdery_mildew/train_0_03969_cf176ab3.jpg",
+      "class_name": "Cherry_(including_sour)___Powdery_mildew",
+      "mask_fraction": 0.010040283203125,
+      "category": "failure_or_edge"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Cherry_(including_sour)___Powdery_mildew/train_0_04298_a7a27104.jpg",
+      "class_name": "Cherry_(including_sour)___Powdery_mildew",
+      "mask_fraction": 0.013916015625,
+      "category": "failure_or_edge"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Squash___Powdery_mildew/train_1_05421_aabbac22.jpg",
+      "class_name": "Squash___Powdery_mildew",
+      "mask_fraction": 1.0,
+      "category": "failure_or_edge"
+    },
+    {
+      "filepath": "data/raw/plantvillage/Tomato___Tomato_Yellow_Leaf_Curl_Virus/train_1_19578_d7127437.jpg",
+      "class_name": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "mask_fraction": 1.0,
+      "category": "failure_or_edge"
+    }
+  ],
+  "val_preset_comparison_seed42": {
+    "hsv_green_only": {
+      "val_loss": 0.04126851215888272,
+      "val_acc": 0.9860259867614611,
+      "val_macro_f1": 0.9816853717415457
+    },
+    "hsv_leaf_lesion": {
+      "val_loss": 0.026336049871780863,
+      "val_acc": 0.9914194655552832,
+      "val_macro_f1": 0.9884470345395235
+    }
+  },
+  "chosen_preset": "hsv_leaf_lesion",
+  "segmented_resnet18_test_3seed": {
+    "num_seeds": 3,
+    "accuracies": [
+      0.992152053954629,
+      0.9923973022685469,
+      0.9914163090128756
+    ],
+    "macro_f1s": [
+      0.9890434070954995,
+      0.9887268318644946,
+      0.988175591631976
+    ],
+    "accuracy_mean": 0.9919885550786839,
+    "accuracy_std": 0.0005105250765091502,
+    "macro_f1_mean": 0.9886486101973233,
+    "macro_f1_std": 0.00043916385506315587
+  },
+  "original_resnet18_test_3seed": {
+    "num_seeds": 3,
+    "accuracies": [
+      0.9944819129368485,
+      0.9949724095646842,
+      0.9941140404659718
+    ],
+    "macro_f1s": [
+      0.9920984996828462,
+      0.9923220542182989,
+      0.99058789774912
+    ],
+    "accuracy_mean": 0.994522787655835,
+    "accuracy_std": 0.00043064188648486517,
+    "macro_f1_mean": 0.9916694838834217,
+    "macro_f1_std": 0.0009433268691262904
+  },
+  "test_comparison_segmented_minus_original": {
+    "accuracy_diff": -0.00253423257715113,
+    "macro_f1_diff": -0.00302087368609838
+  },
+  "segmented_seed42_top10_confused_pairs": [
+    {
+      "true_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "predicted_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "count": 6
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Septoria_leaf_spot",
+      "count": 6
+    },
+    {
+      "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "predicted_class": "Corn_(maize)___Northern_Leaf_Blight",
+      "count": 5
+    },
+    {
+      "true_class": "Tomato___Bacterial_spot",
+      "predicted_class": "Tomato___Septoria_leaf_spot",
+      "count": 5
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Late_blight",
+      "count": 5
+    },
+    {
+      "true_class": "Tomato___Target_Spot",
+      "predicted_class": "Tomato___Spider_mites Two-spotted_spider_mite",
+      "count": 3
+    },
+    {
+      "true_class": "Potato___Late_blight",
+      "predicted_class": "Tomato___Late_blight",
+      "count": 2
+    },
+    {
+      "true_class": "Soybean___healthy",
+      "predicted_class": "Pepper,_bell___healthy",
+      "count": 2
+    },
+    {
+      "true_class": "Tomato___Bacterial_spot",
+      "predicted_class": "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "count": 2
+    },
+    {
+      "true_class": "Tomato___Early_blight",
+      "predicted_class": "Tomato___Target_Spot",
+      "count": 2
+    }
+  ],
+  "field_photos_eval": {
+    "num_field_images": 16,
+    "orig_model_correct": 4,
+    "orig_model_accuracy": 0.25,
+    "seg_model_correct": 3,
+    "seg_model_accuracy": 0.1875,
+    "samples": [
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Apple_Scab_Leaf_1b321015-6e33-4f18-aade-888f4383fe92.jpeg.jpg",
+        "true_class": "Apple___Apple_scab",
+        "orig_pred": "Strawberry___Leaf_scorch",
+        "orig_conf": 0.8537896275520325,
+        "orig_correct": false,
+        "seg_pred": "Strawberry___Leaf_scorch",
+        "seg_conf": 0.5599868893623352,
+        "seg_correct": false,
+        "mask_fraction": 0.1766729490920882
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Apple_leaf_20180511_090912-14gtw8a-e1526047952754.jpg",
+        "true_class": "Apple___healthy",
+        "orig_pred": "Pepper,_bell___Bacterial_spot",
+        "orig_conf": 0.6043232083320618,
+        "orig_correct": false,
+        "seg_pred": "Pepper,_bell___Bacterial_spot",
+        "seg_conf": 0.48867928981781006,
+        "seg_correct": false,
+        "mask_fraction": 0.8083135125844745
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Apple_rust_leaf_02.-Rust-2017-207u24s.jpg",
+        "true_class": "Apple___Cedar_apple_rust",
+        "orig_pred": "Apple___Apple_scab",
+        "orig_conf": 0.5327110886573792,
+        "orig_correct": false,
+        "seg_pred": "Pepper,_bell___healthy",
+        "seg_conf": 0.8692519068717957,
+        "seg_correct": false,
+        "mask_fraction": 0.9635584254689441
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Bell_pepper_leaf_10148582-green-leaf-of-pepper.jpg",
+        "true_class": "Pepper,_bell___healthy",
+        "orig_pred": "Pepper,_bell___healthy",
+        "orig_conf": 0.7917991280555725,
+        "orig_correct": true,
+        "seg_pred": "Pepper,_bell___healthy",
+        "seg_conf": 0.9893592596054077,
+        "seg_correct": true,
+        "mask_fraction": 0.4568857388316151
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Bell_pepper_leaf_spot_00.jpg",
+        "true_class": "Pepper,_bell___Bacterial_spot",
+        "orig_pred": "Pepper,_bell___Bacterial_spot",
+        "orig_conf": 0.9123055934906006,
+        "orig_correct": true,
+        "seg_pred": "Strawberry___Leaf_scorch",
+        "seg_conf": 0.4926619231700897,
+        "seg_correct": false,
+        "mask_fraction": 0.9265740740740741
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Blueberry_leaf_P1200665+Vaccinium+alaskaense+vs+ovalifolium+leaf+and++twig+cr.jpg",
+        "true_class": "Blueberry___healthy",
+        "orig_pred": "Soybean___healthy",
+        "orig_conf": 0.4706207513809204,
+        "orig_correct": false,
+        "seg_pred": "Orange___Haunglongbing_(Citrus_greening)",
+        "seg_conf": 0.9954889416694641,
+        "seg_correct": false,
+        "mask_fraction": 0.10153908972125436
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Cherry_leaf_d7b79dbc0bca0eb3e63fbe5dfb256ccd53d90a4eb1413_1260x1260.jpg",
+        "true_class": "Cherry_(including_sour)___healthy",
+        "orig_pred": "Blueberry___healthy",
+        "orig_conf": 0.9292246699333191,
+        "orig_correct": false,
+        "seg_pred": "Blueberry___healthy",
+        "seg_conf": 0.6546730995178223,
+        "seg_correct": false,
+        "mask_fraction": 0.14342833092833093
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Corn_Gray_leaf_spot_IMG_42231.jpg",
+        "true_class": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "orig_pred": "Corn_(maize)___healthy",
+        "orig_conf": 0.5601644515991211,
+        "orig_correct": false,
+        "seg_pred": "Corn_(maize)___Northern_Leaf_Blight",
+        "seg_conf": 0.6536906361579895,
+        "seg_correct": false,
+        "mask_fraction": 0.9523057537966166
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Corn_leaf_blight_02c.jpg",
+        "true_class": "Corn_(maize)___Northern_Leaf_Blight",
+        "orig_pred": "Corn_(maize)___Northern_Leaf_Blight",
+        "orig_conf": 0.7502802610397339,
+        "orig_correct": true,
+        "seg_pred": "Corn_(maize)___Northern_Leaf_Blight",
+        "seg_conf": 0.9088204503059387,
+        "seg_correct": true,
+        "mask_fraction": 0.938179012345679
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Corn_rust_leaf_0796.39maizerust.jpg",
+        "true_class": "Corn_(maize)___Common_rust_",
+        "orig_pred": "Corn_(maize)___Northern_Leaf_Blight",
+        "orig_conf": 0.8048433065414429,
+        "orig_correct": false,
+        "seg_pred": "Corn_(maize)___Northern_Leaf_Blight",
+        "seg_conf": 0.6883796453475952,
+        "seg_correct": false,
+        "mask_fraction": 0.9512679055361982
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Peach_leaf_00pe.jpg",
+        "true_class": "Peach___healthy",
+        "orig_pred": "Cherry_(including_sour)___healthy",
+        "orig_conf": 0.3573586940765381,
+        "orig_correct": false,
+        "seg_pred": "Pepper,_bell___healthy",
+        "seg_conf": 0.3861750066280365,
+        "seg_correct": false,
+        "mask_fraction": 0.821225
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Potato_leaf_early_blight_3023.jpg",
+        "true_class": "Potato___Early_blight",
+        "orig_pred": "Strawberry___Leaf_scorch",
+        "orig_conf": 0.6482170820236206,
+        "orig_correct": false,
+        "seg_pred": "Strawberry___Leaf_scorch",
+        "seg_conf": 0.5809210538864136,
+        "seg_correct": false,
+        "mask_fraction": 0.98614501953125
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Potato_leaf_late_blight_20090710-lateblight.jpg",
+        "true_class": "Potato___Late_blight",
+        "orig_pred": "Tomato___Late_blight",
+        "orig_conf": 0.9354037046432495,
+        "orig_correct": false,
+        "seg_pred": "Tomato___Late_blight",
+        "seg_conf": 0.9018492698669434,
+        "seg_correct": false,
+        "mask_fraction": 0.48707142857142854
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Raspberry_leaf_Raspberry-leaf.jpg",
+        "true_class": "Raspberry___healthy",
+        "orig_pred": "Raspberry___healthy",
+        "orig_conf": 0.8777108192443848,
+        "orig_correct": true,
+        "seg_pred": "Raspberry___healthy",
+        "seg_conf": 0.4521997272968292,
+        "seg_correct": true,
+        "mask_fraction": 0.4849053266749896
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Soyabean_leaf_07feb_ma_sbr3.JPG.jpg",
+        "true_class": "Soybean___healthy",
+        "orig_pred": "Tomato___Septoria_leaf_spot",
+        "orig_conf": 0.5404616594314575,
+        "orig_correct": false,
+        "seg_pred": "Corn_(maize)___Common_rust_",
+        "seg_conf": 0.8923821449279785,
+        "seg_correct": false,
+        "mask_fraction": 0.5442583304755373
+      },
+      {
+        "filepath": "C:/Plant-Disease-Detection/data/field_plantdoc/Tomato_leaf_1684.jpg",
+        "true_class": "Tomato___healthy",
+        "orig_pred": "Tomato___Late_blight",
+        "orig_conf": 0.5916095972061157,
+        "orig_correct": false,
+        "seg_pred": "Tomato___Late_blight",
+        "seg_conf": 0.7107251286506653,
+        "seg_correct": false,
+        "mask_fraction": 0.4323932521329869
+      }
+    ]
+  }
+}
